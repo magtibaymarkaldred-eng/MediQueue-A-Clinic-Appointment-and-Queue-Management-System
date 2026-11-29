@@ -12,7 +12,7 @@
 
 **ReneVibe**
 
-![MediQueue Login](docs/screenshots/login-patient.png)
+![MediQueue Login](screenshots/login-patient.png)
 
 </div>
 
@@ -39,27 +39,27 @@ MediQueue is a Java-based clinic appointment and queue management system that he
 ### Login
 Account access for patients and clinic staff.
 
-![Login](docs/screenshots/login-patient.png)
+![Login](screenshots/login-patient.png)
 
 ### Dashboard
 Main system overview and navigation.
 
-![Dashboard](docs/screenshots/admin-dashboard.png)
+![Dashboard](screenshots/admin-dashboard.png)
 
 ### Appointment Management
 View, confirm, and cancel appointments.
 
-![Appointment Management](docs/screenshots/admin-appointments.png)
+![Appointment Management](screenshots/admin-appointments.png)
 
 ### Queue Management
 Managing waiting patients and consultations.
 
-![Queue Management](docs/screenshots/admin-queue.png)
+![Queue Management](screenshots/admin-queue.png)
 
 ### Appointment Cancellation
 Patients can review their bookings and cancel from My Appointments.
 
-![Appointment Cancellation](docs/screenshots/patient-my-appointments.png)
+![Appointment Cancellation](screenshots/patient-my-appointments.png)
 
 ## OOP Principles Applied
 
