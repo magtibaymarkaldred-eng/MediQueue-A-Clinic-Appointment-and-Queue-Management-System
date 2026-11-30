@@ -63,24 +63,12 @@ Patients can review their bookings and cancel from My Appointments.
 
 ## OOP Principles Applied
 
-### 1. Encapsulation
-- Keeps related data and methods organized inside classes.
-- Uses classes such as `Appt`, `Pat`, `Account`, and `Sched` to manage information.
-- Controls access to data through appropriate access modifiers.
-
-### 2. Inheritance
-- Allows a class to inherit properties and methods from another class.
-- The project uses inheritance in its Java Swing desktop interface.
-- Example: `RoundButton extends JButton`, while `RoundedPanel extends JPanel`.
-
-### 3. Polymorphism
-- Allows different classes to use methods in different ways.
-- The desktop interface uses method overriding for customized components and behaviors.
-
-### 4. Abstraction
-- Separates important operations from their implementation details.
-- `MediQueueService` handles clinic operations separately from the web interface.
-- Users can perform actions without needing to understand the internal processing.
+| **OOP Concept** | **How it was demonstrated** |
+| --- | --- |
+| **Encapsulation** | Each record (`Doctor`, `Appt`, `Pat`, `Sched`, `Account`) keeps its own data in one class. `Account` and `Doctor` use `final` fields, so they can't be changed after creation. `MediQueueService` hides its helper methods as `private`, and `clean()` checks input before it is saved. |
+| **Inheritance** | The Swing interface extends existing classes and adds its own features. `MediQueue` extends `JFrame`, `RoundButton` extends `JButton`, and `RoundedPanel` extends `JPanel`. `UserError` extends `RuntimeException`. |
+| **Polymorphism** | Custom components override `paintComponent()`, so a button, a badge and a toast each draw themselves differently through the same method. `UserError` also has two constructors, one with only a message and one with a status code. |
+| **Abstraction** | `MediQueueService` holds the clinic operations such as `book()`, `cancel()` and `callNext()`. The desktop and web interfaces call these methods without knowing how they work. `MediQueueData` hides how the data is saved to text files. |
 
 ## Project Structure
 
@@ -105,7 +93,7 @@ MediQueue-Web/
 │   └── MediQueue.jar
 │
 ├── docs/
-│   ├── PROJECT-OVERVIEW.md
+│   ├── README.md
 │   ├── test-accounts.txt
 │   └── screenshots/
 │
@@ -116,6 +104,9 @@ MediQueue-Web/
 ├── run.bat
 └── run.sh
 ```
+## UML Class Diagram
+
+[![Architecture diagram of magtibaymarkaldred-eng/mediqueue-a-clinic-appointment-and-queue-management-system](https://gitdiagram.com/magtibaymarkaldred-eng/mediqueue-a-clinic-appointment-and-queue-management-system/diagram.png)](https://gitdiagram.com/magtibaymarkaldred-eng/mediqueue-a-clinic-appointment-and-queue-management-system?utm_source=readme&utm_medium=picture)
 
 | Folder | Description |
 |--------|-------------|
