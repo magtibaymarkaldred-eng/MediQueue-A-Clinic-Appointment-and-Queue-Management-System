@@ -8,7 +8,7 @@
 
 ![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
 ![Interface](https://img.shields.io/badge/Interface-Web-blue)
-![Storage](https://img.shields.io/badge/Storage-Text%20Files-lightgrey)
+![Storage](https://img.shields.io/badge/Storage-SQLite%20support-blue)
 
 **ReneVibe**
 
@@ -32,7 +32,7 @@ MediQueue is a Java-based clinic appointment and queue management system that he
 | 4 | **Queue Management** | Clinic staff can call the next patient and update consultation status. |
 | 5 | **Patient Management** | Staff can add, edit, and delete patient records. |
 | 6 | **Doctor Schedule Management** | Staff can manage doctor availability and schedules. |
-| 7 | **Data Storage** | Saves patient, appointment, queue, and account information using text files. |
+| 7 | **Data Storage** | Includes SQLite database support through `Database.java`, with tables for accounts, patients, appointments, queues, and doctor schedules. |
 
 ## Screenshots
 
@@ -61,6 +61,23 @@ Patients can review their bookings and cancel from My Appointments.
 
 ![Appointment Cancellation](screenshots/patient-my-appointments.png)
 
+## Data Storage
+
+MediQueue includes an SQLite storage implementation in `src/Database.java`. The database is created as `mediqueue.db` in the application working directory.
+
+### Database Tables
+
+| Table | Purpose |
+|---|---|
+| `accounts` | Stores patient and administrator account details. |
+| `patients` | Stores patient records and contact information. |
+| `appointments` | Stores appointment details, including doctor, date, time, and status. |
+| `queue` | Stores patients waiting for consultation and their queue status. |
+| `schedules` | Stores doctor schedules, available slots, and availability. |
+| `meta` | Stores sequence values used by the application. |
+
+The SQLite implementation also includes a one-time import routine for existing `mediqueue-users.txt` and `mediqueue-data.txt` records.
+
 ## OOP Principles Applied
 
 | **OOP Concept** | **How it was demonstrated** |
@@ -68,7 +85,7 @@ Patients can review their bookings and cancel from My Appointments.
 | **Encapsulation** | Each record (`Doctor`, `Appt`, `Pat`, `Sched`, `Account`) keeps its own data in one class. `Account` and `Doctor` use `final` fields, so they can't be changed after creation. `MediQueueService` hides its helper methods as `private`, and `clean()` checks input before it is saved. |
 | **Inheritance** | The Swing interface extends existing classes and adds its own features. `MediQueue` extends `JFrame`, `RoundButton` extends `JButton`, and `RoundedPanel` extends `JPanel`. `UserError` extends `RuntimeException`. |
 | **Polymorphism** | Custom components override `paintComponent()`, so a button, a badge and a toast each draw themselves differently through the same method. `UserError` also has two constructors, one with only a message and one with a status code. |
-| **Abstraction** | `MediQueueService` holds the clinic operations such as `book()`, `cancel()` and `callNext()`. The desktop and web interfaces call these methods without knowing how they work. `MediQueueData` hides how the data is saved to text files. |
+| **Abstraction** | `MediQueueService` holds clinic operations such as `book()`, `cancel()` and `callNext()`. The project also includes `Database.java`, which encapsulates SQLite connection, table creation, data loading, saving, and legacy-file import operations. The SQLite methods still need to be connected to the active application storage flow. |
 
 ## Project Structure
 
@@ -106,7 +123,7 @@ MediQueue-Web/
 ```
 | Folder | Description |
 |--------|-------------|
-| `src` | Contains the Java source code. |
+| `src` | Contains the Java source code, including the SQLite database implementation. |
 | `web` | Contains the website design, layout, and scripts. |
 | `dist` | Contains the ready-to-run application files. |
 | `docs` | Contains project information, test accounts, and screenshots. |
@@ -192,7 +209,7 @@ classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
 class node_page,node_styles,node_browser_ui toneBlue
 class node_web_server,node_json_writer toneAmber
 class node_accounts,node_appointments,node_queue,node_patient_records,node_doctor_schedules toneMint
-class node_clinic_data,node_clinic_file,node_account_file,node_desktop_app toneRose
+class node_clinic_data,node_clinic_file,node_account_file,node_desktop_app,node_sqlite,node_db toneRose
 class node_patient toneIndigo
 ```
 
