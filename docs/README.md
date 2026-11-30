@@ -104,6 +104,15 @@ MediQueue-Web/
 ├── run.bat
 └── run.sh
 ```
+| Folder | Description |
+|--------|-------------|
+| `src` | Contains the Java source code. |
+| `web` | Contains the website design, layout, and scripts. |
+| `dist` | Contains the ready-to-run application files. |
+| `docs` | Contains project information, test accounts, and screenshots. |
+| `backup` | Stores backup data. |
+| `archive` | Contains the previous version of the project. |
+
 ## UML Class Diagram
 
 ```mermaid
@@ -186,15 +195,6 @@ class node_accounts,node_appointments,node_queue,node_patient_records,node_docto
 class node_clinic_data,node_clinic_file,node_account_file,node_desktop_app toneRose
 class node_patient toneIndigo
 ```
-
-| Folder | Description |
-|--------|-------------|
-| `src` | Contains the Java source code. |
-| `web` | Contains the website design, layout, and scripts. |
-| `dist` | Contains the ready-to-run application files. |
-| `docs` | Contains project information, test accounts, and screenshots. |
-| `backup` | Stores backup data. |
-| `archive` | Contains the previous version of the project. |
 
 ## How to Run
 
