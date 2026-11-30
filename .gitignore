@@ -1,0 +1,4 @@
+# Runtime database (created automatically on first run)
+mediqueue.db
+mediqueue.db-wal
+mediqueue.db-shm
