@@ -1,13 +1,19 @@
 
 @echo off
-rem Builds both versions of MediQueue (needs JDK 17 or newer).
+rem Builds both versions of MediQueue (needs JDK 17 or newer). The SQLite driver in lib\ is bundled into the jars.
 cd /d "%~dp0"
 
 if exist build rmdir /s /q build
 mkdir build
 
-javac --release 17 -encoding UTF-8 -d build src\MediQueueData.java src\MediQueueService.java src\MediQueueWeb.java src\Json.java src\MediQueue.java
+for %%f in (lib\sqlite-jdbc-*.jar) do set SQLITE=%%f
+
+javac --release 17 -encoding UTF-8 -cp "%SQLITE%" -d build src\MediQueueData.java src\Database.java src\MediQueueService.java src\MediQueueWeb.java src\Json.java src\MediQueue.java
 if errorlevel 1 exit /b 1
+
+pushd build
+jar xf "..\%SQLITE%" org META-INF/services META-INF/versions
+popd
 
 jar --create --file MediQueueWeb.jar --main-class mediqueue.MediQueueWeb -C build . web
 if errorlevel 1 exit /b 1
